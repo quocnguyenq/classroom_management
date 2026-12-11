@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-serif: var(--font-inter), sans-serif;
+  --color-paper: #ffffff;
+  --color-ink: #0c0c0c;
+  --color-navy: #142c4c;
+  --color-teal: #f8b115;
+  --color-teal-deep: #e09a08;
+  --color-brass: #f8b115;
+  --color-line: #e4e7ee;
+  --color-card: #ffffff;
+  --color-muted: #5c6570;
+}
+
+body {
+  background: #ffffff;
+  color: #0c0c0c;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #f8b115;
+  outline-offset: 2px;
+}
+
+.font-serif {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+table.data th,
+table.data td {
+  border-bottom: 1px solid #e4e7ee;
+  padding: 0.75rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.data th {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5c6570;
+}
+
+table.data tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+table.data tbody tr:hover {
+  background: #fff8e8;
+}
+
+.card-lift {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 1px 8px 18px rgba(20, 44, 76, 0.12);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes load-bar {
+  0% {
+    transform: translateX(-70%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.rise {
+  animation: rise 0.55s ease both;
+}
+
+.load-bar {
+  animation: load-bar 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .load-bar,
+  .card-lift {
+    animation: none;
+    transition: none;
+  }
+}
